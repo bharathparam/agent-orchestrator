@@ -1,0 +1,32 @@
+{
+  "company": "RetailMart Pvt Ltd",
+  "period": "November 2024",
+  "currency": "INR",
+  "employee_expenses": [
+    {"employee_id": "EMP001", "name": "Rahul Sharma", "date": "2024-11-02", "category": "travel", "amount": 4500, "description": "Cab to client office"},
+    {"employee_id": "EMP001", "name": "Rahul Sharma", "date": "2024-11-02", "category": "meals", "amount": 850, "description": "Client lunch"},
+    {"employee_id": "EMP002", "name": "Priya Patel", "date": "2024-11-05", "category": "travel", "amount": 45000, "description": "Flight to Mumbai - SUSPICIOUS"},
+    {"employee_id": "EMP002", "name": "Priya Patel", "date": "2024-11-05", "category": "hotel", "amount": 28000, "description": "5-star hotel 2 nights - POLICY VIOLATION"},
+    {"employee_id": "EMP003", "name": "Amit Kumar", "date": "2024-11-08", "category": "supplies", "amount": 2500, "description": "Office supplies"},
+    {"employee_id": "EMP002", "name": "Priya Patel", "date": "2024-11-10", "category": "meals", "amount": 12500, "description": "Team dinner - 2 people only - SUSPICIOUS"},
+    {"employee_id": "EMP004", "name": "Sneha Reddy", "date": "2024-11-12", "category": "software", "amount": 15000, "description": "Annual license"},
+    {"employee_id": "EMP001", "name": "Rahul Sharma", "date": "2024-11-15", "category": "travel", "amount": 3200, "description": "Metro pass monthly"},
+    {"employee_id": "EMP005", "name": "Vikram Singh", "date": "2024-11-18", "category": "equipment", "amount": 85000, "description": "Personal laptop - NOT APPROVED"},
+    {"employee_id": "EMP002", "name": "Priya Patel", "date": "2024-11-20", "category": "misc", "amount": 35000, "description": "Client gifts - no receipts"},
+    {"employee_id": "EMP003", "name": "Amit Kumar", "date": "2024-11-22", "category": "travel", "amount": 1800, "description": "Uber rides"},
+    {"employee_id": "EMP002", "name": "Priya Patel", "date": "2024-11-25", "category": "entertainment", "amount": 22000, "description": "Client entertainment - weekend"}
+  ],
+  "expense_policy": {
+    "max_daily_meals": 1500,
+    "max_hotel_per_night": 8000,
+    "max_flight_domestic": 25000,
+    "requires_approval_above": 10000,
+    "entertainment_allowed": false
+  },
+  "flagged_patterns": [
+    "EMP002 has 5 claims totaling ₹142,500 - 68% of all expenses",
+    "Weekend entertainment claims",
+    "Missing receipts for high-value items",
+    "Hotel exceeds policy by 250%"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "company": "DigitalPay Solutions",
+  "gst_details": {
+    "gstin": "27AABCU9603R1ZM",
+    "registration_date": "2019-07-01",
+    "business_type": "Payment Gateway",
+    "state": "Maharashtra"
+  },
+  "quarterly_summary": {
+    "period": "Q3 FY2024-25 (Oct-Dec 2024)",
+    "total_revenue": 45000000,
+    "total_gst_collected": 8100000,
+    "total_input_credit": 2850000,
+    "gst_payable": 5250000,
+    "gst_paid": 4800000,
+    "shortfall": 450000
+  },
+  "transactions_for_review": [
+    {"invoice": "INV-2024-1001", "date": "2024-10-05", "amount": 500000, "gst": 90000, "status": "filed"},
+    {"invoice": "INV-2024-1045", "date": "2024-10-18", "amount": 1200000, "gst": 216000, "status": "filed"},
+    {"invoice": "INV-2024-1089", "date": "2024-11-02", "amount": 850000, "gst": 0, "status": "MISSING GST - B2B"},
+    {"invoice": "INV-2024-1102", "date": "2024-11-15", "amount": 2500000, "gst": 450000, "status": "filed"},
+    {"invoice": "INV-2024-1156", "date": "2024-11-28", "amount": 750000, "gst": 135000, "status": "pending"},
+    {"invoice": "INV-2024-1178", "date": "2024-12-05", "amount": 3200000, "gst": 576000, "status": "filed"},
+    {"invoice": "INV-2024-1201", "date": "2024-12-12", "amount": 1800000, "gst": 324000, "status": "LATE FILING"}
+  ],
+  "compliance_issues": [
+    "GST shortfall of ₹4.5L needs immediate payment",
+    "Invoice INV-2024-1089 missing GST on B2B transaction",
+    "Invoice INV-2024-1201 filed after due date - penalty applicable",
+    "Input credit claim pending verification for ₹8.5L"
+  ],
+  "rbi_compliance": {
+    "ppi_license": "valid",
+    "pa_license": "valid",
+    "kyc_compliance": "98.5%",
+    "transaction_limits_breached": 3,
+    "suspicious_activity_reports": 2
+  }
+}

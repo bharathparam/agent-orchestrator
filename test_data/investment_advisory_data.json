@@ -1,0 +1,54 @@
+{
+  "client_profile": {
+    "name": "Arjun Mehta",
+    "age": 35,
+    "occupation": "Software Engineer",
+    "annual_income": 3600000,
+    "monthly_expenses": 120000,
+    "dependents": 2,
+    "risk_appetite": "moderate",
+    "investment_horizon": "10-15 years",
+    "goals": ["Retirement at 55", "Children education", "House purchase in 5 years"]
+  },
+  "current_portfolio": {
+    "savings_account": 850000,
+    "fixed_deposits": 1500000,
+    "ppf": 1200000,
+    "epf": 2800000,
+    "mutual_funds": {
+      "equity": 1800000,
+      "debt": 600000,
+      "hybrid": 400000
+    },
+    "stocks": 950000,
+    "gold": 500000,
+    "real_estate": 0,
+    "insurance": {
+      "term_life": 10000000,
+      "health": 1000000
+    }
+  },
+  "monthly_investments": {
+    "sip_equity": 35000,
+    "sip_debt": 10000,
+    "ppf": 12500,
+    "nps": 5000
+  },
+  "liabilities": {
+    "home_loan": 0,
+    "car_loan": 450000,
+    "credit_card": 25000
+  },
+  "tax_details": {
+    "regime": "new",
+    "section_80c_used": 150000,
+    "section_80d_used": 50000,
+    "hra_claimed": true
+  },
+  "questions": [
+    "Should I increase equity allocation given my age?",
+    "Is my emergency fund sufficient?",
+    "How to plan for house down payment in 5 years?",
+    "Am I on track for retirement at 55?"
+  ]
+}

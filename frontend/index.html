@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Orchestrator - Workflow Automation</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/canvas.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>🤖 Agent Orchestrator</h1>
+            </div>
+            
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="manual">Manual Mode</button>
+                <button class="mode-btn" data-mode="auto">Auto Mode</button>
+            </div>
+            
+            <!-- Auto Mode Input -->
+            <div class="auto-mode-panel" id="autoModePanel" style="display: none;">
+                <h3>🎯 Describe Your Goal</h3>
+                <textarea id="goalInput" placeholder="e.g., Analyze my financial data, detect anomalies, and provide investment advice..."></textarea>
+                <button class="btn-primary" id="executeGoalBtn">Execute Goal</button>
+            </div>
+            
+            <!-- Agent Library -->
+            <div class="agent-library" id="agentLibrary">
+                <h3>📦 Predefined Agents</h3>
+                <div class="agent-list" id="predefinedAgents"></div>
+                
+                <h3>🔧 Custom Agents</h3>
+                <div class="agent-list" id="customAgents"></div>
+                <button class="btn-secondary" id="createAgentBtn">+ Create Agent</button>
+            </div>
+            
+            <!-- Workflow Actions -->
+            <div class="workflow-actions">
+                <button class="btn-primary" id="executeWorkflowBtn">▶ Execute Workflow</button>
+                <button class="btn-secondary" id="showResultsBtn">📋 Show Results</button>
+                <button class="btn-secondary" id="saveWorkflowBtn">💾 Save Workflow</button>
+                <button class="btn-secondary" id="loadWorkflowBtn">📂 Load Workflow</button>
+                <button class="btn-danger" id="clearCanvasBtn">🗑 Clear Canvas</button>
+            </div>
+        </aside>
+        
+        <!-- Main Canvas Area -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span class="workflow-name" id="workflowName">Untitled Workflow</span>
+                    <button class="icon-btn" id="editNameBtn">✏️</button>
+                </div>
+                <div class="toolbar-center">
+                    <button class="icon-btn" id="zoomInBtn">🔍+</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="icon-btn" id="zoomOutBtn">🔍-</button>
+                    <button class="icon-btn" id="fitViewBtn">⊡</button>
+                </div>
+                <div class="toolbar-right">
+                    <button class="icon-btn" id="screenshotBtn">📷</button>
+                    <button class="icon-btn" id="settingsBtn">⚙️</button>
+                </div>
+            </div>
+            
+            <!-- Canvas -->
+            <div class="canvas-container" id="canvasContainer">
+                <div class="canvas" id="canvas">
+                    <svg class="connections-layer" id="connectionsLayer"></svg>
+                    <div class="nodes-layer" id="nodesLayer"></div>
+                </div>
+            </div>
+            
+            <!-- Execution Panel -->
+            <div class="execution-panel" id="executionPanel" style="display: none;">
+                <div class="execution-header">
+                    <h3>⚡ Execution Progress</h3>
+                    <button class="icon-btn" id="closeExecutionBtn">✕</button>
+                </div>
+                <div class="execution-content" id="executionContent"></div>
+            </div>
+        </main>
+        
+        <!-- Right Panel - Agent Details / Results (Resizable) -->
+        <aside class="right-panel" id="rightPanel" style="display: none;">
+            <div class="resize-handle" id="resizeHandle"></div>
+            <div class="panel-header">
+                <h3 id="panelTitle">Agent Details</h3>
+                <div class="panel-actions">
+                    <button class="icon-btn" id="expandPanelBtn" title="Expand">⬜</button>
+                    <button class="icon-btn" id="closePanelBtn" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="panel-content" id="panelContent"></div>
+        </aside>
+    </div>
+    
+    <!-- Modals -->
+    <div class="modal" id="createAgentModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Custom Agent</h2>
+                <button class="icon-btn modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="createAgentForm">
+                    <div class="form-group">
+                        <label>Agent Name</label>
+                        <input type="text" id="agentName" required placeholder="My Custom Agent">
+                    </div>
+                    <div class="form-group">
+                        <label>Agent Type</label>
+                        <select id="agentType">
+                            <option value="normal">Normal Agent</option>
+                            <option value="rag">RAG Agent (with documents)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Model</label>
+                        <select id="agentModel">
+                            <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)</option>
+                            <option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B (Free)</option>
+                            <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>System Prompt / Context</label>
+                        <textarea id="agentContext" rows="6" required placeholder="You are a helpful assistant that..."></textarea>
+                    </div>
+                    <div class="form-group rag-only" style="display: none;">
+                        <label>Upload Documents</label>
+                        <input type="file" id="agentDocuments" multiple accept=".pdf,.csv,.txt,.json">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Agent</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="saveWorkflowModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Save Workflow</h2>
+                <button class="icon-btn modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="saveWorkflowForm">
+                    <div class="form-group">
+                        <label>Workflow Name</label>
+                        <input type="text" id="saveWorkflowName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="saveWorkflowDesc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="saveScreenshot" checked> Include Screenshot</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary modal-close">Cancel</button>
+                        <button type="submit" class="btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="loadWorkflowModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Load Workflow</h2>
+                <button class="icon-btn modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="workflow-list" id="workflowList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Execute Workflow Input Modal -->
+    <div class="modal" id="executeInputModal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>⚡ Execute Workflow</h2>
+                <button class="icon-btn modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-section">
+                    <label>Input Data (JSON)</label>
+                    <textarea id="workflowInputData" rows="12" placeholder='{"query": "Analyze this data", "data": {...}}'></textarea>
+                </div>
+                <div class="sample-inputs">
+                    <label>Quick Templates:</label>
+                    <div class="sample-buttons">
+                        <button class="btn-sample" data-sample="financial">📊 Financial Analysis</button>
+                        <button class="btn-sample" data-sample="fraud">🕵️ Fraud Detection</button>
+                        <button class="btn-sample" data-sample="compliance">🏛 Compliance Check</button>
+                        <button class="btn-sample" data-sample="advice">🧠 Investment Advice</button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-close">Cancel</button>
+                    <button type="button" class="btn-primary" id="runWorkflowBtn">▶ Run Workflow</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/nodes.js"></script>
+    <script src="js/connections.js"></script>
+    <script src="js/workflow.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
